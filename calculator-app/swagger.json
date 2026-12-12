@@ -1,0 +1,164 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Calculator API",
+    "description": "A server-side calculator with extra utility routes",
+    "license": {
+      "name": "MIT",
+      "url": "https://opensource.org/licenses/MIT"
+    }
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Calculator",
+      "description": "Basic math operations"
+    },
+    {
+      "name": "Extra",
+      "description": "Random number utilities"
+    }
+  ],
+  "schemes": ["http"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+    "paths": {
+    "/calculator/add": {
+      "get": {
+        "tags": ["Calculator"],
+        "summary": "Add two numbers",
+        "parameters": [
+          {
+            "name": "num1",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The first number"
+          },
+          {
+            "name": "num2",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The second number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The sum of the two numbers, for example {\"result\": 14}"
+          }
+        }
+      }
+    },
+        "/calculator/subtract": {
+      "get": {
+        "tags": ["Calculator"],
+        "summary": "Subtract two numbers (num1 - num2)",
+        "parameters": [
+          {
+            "name": "num1",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The first number"
+          },
+          {
+            "name": "num2",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The second number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The difference of the two numbers, for example {\"result\": 6}"
+          }
+        }
+      }
+    },
+    "/calculator/multiply": {
+      "get": {
+        "tags": ["Calculator"],
+        "summary": "Multiply two numbers",
+        "parameters": [
+          {
+            "name": "num1",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The first number"
+          },
+          {
+            "name": "num2",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The second number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product of the two numbers, for example {\"result\": 42}"
+          }
+        }
+      }
+    },
+    "/calculator/divide": {
+      "get": {
+        "tags": ["Calculator"],
+        "summary": "Divide two numbers (num1 / num2)",
+        "parameters": [
+          {
+            "name": "num1",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The number to divide"
+          },
+          {
+            "name": "num2",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The number to divide by"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The quotient of the two numbers, for example {\"result\": 4}"
+          }
+        }
+      }
+    },
+        "/extra/random": {
+      "get": {
+        "tags": ["Extra"],
+        "summary": "Random whole number between min and max",
+        "parameters": [
+          {
+            "name": "max",
+            "in": "query",
+            "type": "integer",
+            "required": true,
+            "description": "The highest number that can be returned"
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "type": "integer",
+            "required": false,
+            "description": "The lowest number that can be returned (defaults to 0)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A random number in range, for example {\"result\": 7}"
+          }
+        }
+      }
+    }
+  }
+}
